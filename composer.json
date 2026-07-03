@@ -1,0 +1,32 @@
+{
+    "name": "snortlin/json-codec",
+    "description": "A PHP library for JSON encoding and decoding with adapter-based extensibility.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Petr Leixner",
+            "email": "snortlin@volny.cz"
+        }
+    ],
+    "require": {
+        "php": "^8.5"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.2"
+    },
+    "suggest": {
+        "awesome/simdjson-plus": "Enables faster JSON encoding and decoding through compatible simdjson_* functions."
+    },
+    "autoload": {
+        "psr-4": {
+            "Snortlin\\JsonCodec\\": "src/"
+        }
+    },
+    "scripts": {
+        "phpstan": "phpstan analyse"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
