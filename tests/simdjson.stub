@@ -1,0 +1,7 @@
+<?php
+// PHPStan declarations only. Never loaded by the application or the test runner.
+class SimdJsonEncoderException extends Exception {}
+class SimdJsonDecoderException extends Exception {}
+
+function simdjson_encode(mixed $value, int $flags = 0, int $depth = 512): string {}
+function simdjson_decode(string $json, bool $associative = false, int $depth = 512): mixed {}

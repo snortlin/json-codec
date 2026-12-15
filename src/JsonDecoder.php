@@ -61,6 +61,7 @@ final class JsonDecoder
      *     json_decode_associative?: mixed,
      *     json_decode_recursion_depth?: mixed
      * } $context
+     * @return \stdClass|array<mixed>|string|float|int|bool|null
      * @throws JsonDecodeContextException If the context contains an invalid option type or value.
      * @throws JsonDecodeException If JSON decoding fails.
      */
@@ -100,6 +101,7 @@ final class JsonDecoder
     {
         $context[self::ASSOCIATIVE] = true;
 
+        /** @var array<mixed>|string|float|int|bool|null */
         return $this->decode($data, $context);
     }
 

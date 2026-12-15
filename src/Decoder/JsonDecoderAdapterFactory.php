@@ -7,7 +7,12 @@ final class JsonDecoderAdapterFactory
 {
     public static function create(): JsonDecoderAdapterInterface
     {
-        if (\function_exists('simdjson_decode')) {
+        if (
+            \extension_loaded('simdjson')
+            && !\extension_loaded('simdjson_plus')
+            && \function_exists('simdjson_decode')
+            && \class_exists(\SimdJsonDecoderException::class, false)
+        ) {
             return new SimdJsonDecoderAdapter();
         }
 

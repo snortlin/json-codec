@@ -4,7 +4,7 @@ Small JSON encode/decode API for PHP.
 
 The library provides simple `JsonEncoder` and `JsonDecoder` classes that hide the actual JSON implementation behind adapters.
 
-It can automatically use a faster adapter when the supported PHP extension is available, or fall back to native PHP JSON functions.
+It can automatically use a faster adapter when a supported PHP extension is available, or fall back to native PHP JSON functions.
 
 ## Features
 
@@ -23,14 +23,14 @@ composer require snortlin/json-codec
 
 ## Supported adapters
 
-The default adapter factories select the best available adapter:
+* Native PHP JSON encoder and decoder.
+* SIMDJSON encoder and decoder provided by [JakubOnderka/simdjson_php](https://github.com/JakubOnderka/simdjson_php).
 
-* `simdjson_encode()` / `simdjson_decode()` from
-  [PECL simdjson](https://pecl.php.net/package/simdjson) or
-  [awesomized/simdjson-plus-php-ext](https://github.com/awesomized/simdjson-plus-php-ext) (recommended)
-* Native PHP `json_encode()` / `json_decode()`
+The encoder and decoder are selected independently based on the available PHP extension and its capabilities.
 
-If a supported simdjson extension is available, the simdjson adapter is used automatically. Otherwise, the native PHP adapter is used.
+Use a recent, security-patched build of the SIMDJSON extension.
+
+Unsupported JSON encoding flags automatically fall back to the native PHP encoder. SIMDJSON output formatting may differ from native PHP.
 
 ## Encoding
 
@@ -125,7 +125,7 @@ $data = (new JsonDecoder())->decode(
 
 ## Custom adapters
 
-Custom adapters can be passed directly to the API classes.
+Custom adapters can be passed directly to the API classes and take precedence over automatic adapter selection.
 
 ```php
 use Snortlin\JsonCodec\JsonEncoder;
@@ -160,6 +160,26 @@ $decoder = new JsonDecoder(
     decoder: new CustomDecoderAdapter(),
 );
 ```
+
+## Development
+
+Install development dependencies:
+
+```bash
+composer install
+```
+
+Available commands:
+
+| Command                | Description                                                    |
+|------------------------|----------------------------------------------------------------|
+| `composer test`        | Run tests with automatically selected adapters.                |
+| `composer test:native` | Run tests with native PHP adapters.                            |
+| `composer test:simd`   | Run tests with SIMDJSON adapters.                              |
+| `composer phpstan`     | Run static analysis.                                           |
+| `composer check`       | Run native tests, automatic adapter tests and static analysis. |
+
+The `composer test:simd` command requires a compatible SIMDJSON extension.
 
 ## License
 

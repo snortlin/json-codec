@@ -16,7 +16,7 @@
         "phpstan/phpstan": "^2.2"
     },
     "suggest": {
-        "awesome/simdjson-plus": "Enables faster JSON encoding and decoding through compatible simdjson_* functions."
+        "ext-simdjson": "Enables faster JSON encoding and decoding. Use a recent, security-patched build of https://github.com/JakubOnderka/simdjson_php."
     },
     "autoload": {
         "psr-4": {
@@ -24,7 +24,11 @@
         }
     },
     "scripts": {
-        "phpstan": "phpstan analyse"
+        "test": "@php tests/run.php",
+        "test:native": "@php -n tests/run.php native",
+        "test:simd": "@php tests/run.php simd",
+        "phpstan": "phpstan analyse",
+        "check": ["@test:native", "@test", "@phpstan"]
     },
     "config": {
         "sort-packages": true
